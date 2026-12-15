@@ -56,19 +56,27 @@
     const image = new Image();
     image.alt = `${page.title}配图`;
     image.draggable = false;
-    image.onerror = () => {
-      if (image.parentNode === picture) picture.textContent = '图片未能加载';
+    image.decoding = 'async';
+    const loading = document.createElement('div');
+    loading.className = 'loading';
+    loading.setAttribute('aria-hidden', 'true');
+    picture.replaceChildren(loading);
+    image.onload = () => {
+      if (!picture.contains(loading)) return; // 翻页后才加载完，丢弃过期结果。
+      picture.replaceChildren(image);
     };
-    picture.replaceChildren(image);
+    image.onerror = () => {
+      if (picture.contains(loading)) picture.textContent = '图片未能加载';
+    };
     image.src = page.image;
     credit.textContent = page.credit;
     reveal($('figure'), direction * 18, 0);
-    if (index + 1 < count) {
+    slides.slice(index + 1).forEach(item => {
       const preload = new Image();
       preload.fetchPriority = 'low';
-      preload.src = slides[index + 1].image;
-    }
-
+      preload.decoding = 'async';
+      preload.src = item.image;
+    });
     $('#notes-heading').textContent = `第 ${index + 1} 页讲稿`;
     $('#reading h3').textContent = page.title;
     $('#reading p').textContent = page.notes || '本页暂无讲稿。';

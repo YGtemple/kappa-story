@@ -132,6 +132,16 @@ figure {
   min-height: 0;
 }
 #picture { display: grid; place-items: center; grid-template: minmax(0,1fr) / minmax(0,1fr); color: var(--mist); }
+.loading {
+  width: clamp(54px, 7vw, 100px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .loading { animation: none; border-top-color: var(--rule); } }
 #picture img {
   display: block;
   width: 100%;
@@ -139,7 +149,10 @@ figure {
   object-fit: contain;
   filter: drop-shadow(0 10px 12px rgb(0 20 20 / 20%));
   user-select: none;
+  animation: picture-in .5s ease backwards;
 }
+@keyframes picture-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { #picture img { animation: none; } }
 figcaption {
   color: var(--mist);
   text-align: center;
@@ -222,19 +235,21 @@ input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 5
 @media (max-aspect-ratio: 1/1) {
   article {
     grid-template-columns: minmax(0,1fr);
-    grid-template-rows: auto minmax(0,auto);
-    align-content: center;
-    gap: 3vh;
-    padding-block: 1.8vh 2vh;
+    grid-template-rows: auto minmax(0,1fr);
+    align-content: stretch;
+    gap: 1.2vh;
+    padding-block: 1vh 1.2vh;
     text-align: center;
   }
-  .words { padding: 4px 0; max-height: 40vh; max-height: 40dvh; }
+  .words { padding: 2px 0; max-height: 34vh; max-height: 34dvh; }
+  figure { grid-template-rows: minmax(0,1fr) auto; }
   .heading { justify-content: center; }
-  h1 { font-size: clamp(32px, min(8vw, 6vh), 66px); }
-  .cover h1 { font-size: clamp(62px, min(20vw, 12vh), 140px); }
-  .seal { font-size: clamp(14px, 1.9vh, 24px); }
-  #lines { margin-top: 1.5vh; font-size: clamp(18px, min(5.25vw, 3.1vh), 32px); line-height: 1.48; }
-  #lines p + p { margin-top: .2em; }
+  h1 { font-size: clamp(28px, min(7.4vw, 5.2vh), 60px); line-height: 1.18; }
+  .cover h1 { font-size: clamp(58px, min(19vw, 10.5vh), 130px); }
+  .seal { font-size: clamp(13px, 1.8vh, 22px); }
+  #lines { margin-top: 1vh; font-size: clamp(17px, min(4.8vw, 2.7vh), 30px); line-height: 1.4; }
+  #lines p + p { margin-top: .14em; }
+  figcaption { font-size: 11px; margin-top: .6vh; }
   #notes { inset: 1% 0 3%; width: auto; }
   main:has(#notes:not([hidden])) article { visibility: hidden; }
 }
