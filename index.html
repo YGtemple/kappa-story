@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103e40">
+  <title>河童 · 日本妖怪故事</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./story.css">
+  <script defer src="./slides.js"></script>
+  <script defer src="./viewer.js"></script>
+</head>
+<body>
+  <svg class="currents" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <g id="water">
+        <path d="M-140 700 Q-10 642 172 710 T470 752 C630 714 644 580 885 634 S1336 806 1580 523"/>
+        <path d="M-140 712 Q-9 655 173 721 T470 763 C640 725 645 592 884 646 S1345 814 1580 533"/>
+        <path d="M-140 725 Q0 667 174 733 T470 773 C648 736 653 603 883 657 S1355 820 1580 544"/>
+        <path d="M-140 740 Q6 681 176 745 T470 783 C661 748 663 616 882 669 S1364 829 1580 555"/>
+      </g>
+    </defs>
+    <use href="#water"/><use href="#water" transform="translate(-160 224) scale(1.14 .82)"/>
+    <use href="#water" transform="translate(1930 752) rotate(180)"/>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 36" aria-hidden="true">
+        <path fill="var(--accent)" stroke="none" d="M12 16a12 12 0 0 1 24 0c-9 2-15-5-24 0Z"/>
+        <path d="M2 19Q13 14 24 18T46 17M4 24Q13 19 24 23T44 22M9 28Q15 25 24 28T39 28M17 32Q23 32 29 34"/>
+      </svg>
+      日本妖怪故事
+    </div>
+    <div class="tools">
+      <a href="./kappa.pptx" download aria-label="下载 PPT" title="下载 PPT">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span>下载 PPT</span>
+      </a>
+      <button type="button" id="fullscreen" title="全屏 (F)" aria-keyshortcuts="F" aria-label="全屏" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="enter" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+          <path class="exit" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+        </svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <main aria-label="河童故事放映" aria-roledescription="幻灯片播放器">
+    <article id="slide" aria-live="polite" aria-atomic="true">
+      <div class="words">
+        <div class="heading"><h1>河童</h1><span class="seal" aria-hidden="true">水怪</span></div>
+        <div id="lines"><noscript>请启用 JavaScript，或下载 PPT 观看。</noscript></div>
+      </div>
+      <figure>
+        <div id="picture"></div>
+        <figcaption></figcaption>
+      </figure>
+    </article>
+    <aside id="notes" aria-labelledby="notes-heading" hidden>
+      <div class="paper-head">
+        <h2 id="notes-heading">本页讲稿</h2>
+        <button id="close" aria-label="收起讲稿" title="收起讲稿 (Esc)" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div id="reading" tabindex="0" aria-live="polite" aria-atomic="true">
+        <h3></h3><p></p>
+      </div>
+    </aside>
+  </main>
+
+  <nav aria-label="放映控制">
+    <button id="script" type="button" aria-expanded="false" aria-controls="notes" aria-keyshortcuts="N" title="显示或收起讲稿 (N)" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q9 3 2 5v14q7-2 10 1 3-3 10-1V5Q15 3 12 6v14"/></svg>
+      讲稿
+    </button>
+    <div class="position">
+      <span id="current">01</span>
+      <input type="range" min="1" max="1" value="1" id="seek" aria-label="跳转到指定页" disabled>
+      <span id="total"></span>
+    </div>
+    <div class="arrows">
+      <button type="button" id="prev" title="上一页 (←)" aria-label="上一页" aria-keyshortcuts="ArrowLeft PageUp" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      </button>
+      <button type="button" id="next" title="下一页 (→)" aria-label="下一页" aria-keyshortcuts="ArrowRight PageDown" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="forward" d="M3 12h18m-8-8 8 8-8 8"/>
+          <path class="restart" d="M4 10a8.5 8.5 0 1 1 .1 5M4 4v6h6"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+  <div role="status" id="notice" hidden></div>
+</body>
+</html>
